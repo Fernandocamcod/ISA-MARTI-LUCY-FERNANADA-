@@ -1,0 +1,339 @@
+/* =========================================
+   VARIABLES Y REINICIO
+   ========================================= */
+:root {
+    --azul-fondo: #00122e;
+    --azul-card: #ffffff;
+    --azul-primario: #0044cc;
+    --azul-brillante: #007bff;
+    --azul-suave: #e6f0ff;
+    --azul-texto: #002266;
+    --blanco: #ffffff;
+    --rojo-error: #ff4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--azul-suave);
+    color: var(--azul-texto);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   PANTALLAS DE INTERFAZ (Login y Menú)
+   ========================================= */
+.overlay { 
+    position: fixed; 
+    inset: 0; 
+    background: linear-gradient(135deg, var(--azul-fondo) 0%, #003399 100%); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 100;
+    padding: 15px;
+}
+
+.card { 
+    background: var(--blanco); 
+    padding: 2rem; 
+    border-radius: 25px; 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4); 
+    text-align: center; 
+    width: 100%; 
+    max-width: 420px; 
+    border-top: 6px solid var(--azul-primario);
+    transition: transform 0.3s ease;
+}
+
+.card.wide { 
+    max-width: 850px; 
+}
+
+.logo { 
+    font-size: clamp(2rem, 10vw, 3.5rem); 
+    margin-bottom: 0.5rem; 
+    color: var(--azul-texto); 
+    line-height: 1;
+}
+
+.logo span { 
+    color: var(--azul-brillante); 
+    font-weight: 300; 
+}
+
+.tagline { 
+    color: var(--azul-brillante); 
+    margin-bottom: 2rem; 
+    font-weight: 600; 
+    font-size: 0.8rem; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+}
+
+/* Formulario */
+.form-group input { 
+    display: block; 
+    width: 100%; 
+    padding: 15px; 
+    margin: 12px 0; 
+    border: 2px solid var(--azul-suave); 
+    border-radius: 12px; 
+    font-size: 1rem;
+    outline: none; 
+    transition: 0.3s;
+}
+
+.form-group input:focus { 
+    border-color: var(--azul-brillante); 
+    box-shadow: 0 0 10px rgba(0,123,255,0.2); 
+}
+
+/* Cuadrícula de Materias */
+.subject-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+    gap: 15px; 
+    margin-top: 20px; 
+}
+
+.subject-grid button { 
+    padding: 1.5rem 1rem; 
+    border: 2px solid var(--azul-suave); 
+    border-radius: 15px; 
+    background: var(--blanco); 
+    color: var(--azul-texto); 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.subject-grid button:hover { 
+    background: var(--azul-primario); 
+    color: white; 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,68,204,0.3);
+}
+
+/* =========================================
+   ESTRUCTURA DEL JUEGO
+   ========================================= */
+.game-hud { 
+    position: fixed; 
+    top: 0; 
+    width: 100%; 
+    background: var(--blanco); 
+    padding: 10px 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,34,102,0.1); 
+    z-index: 50;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hud-item {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.highlight { 
+    color: var(--azul-brillante); 
+    font-weight: 800; 
+}
+
+.container { 
+    background: white; 
+    padding: 2rem 1.5rem; 
+    border-radius: 30px; 
+    width: 92%; 
+    max-width: 700px; 
+    text-align: center; 
+    margin: 100px auto 20px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Dibujo del Ahorcado (Escalable) */
+.hangman-area { 
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.drawing { 
+    position: relative; 
+    width: 150px; 
+    height: 180px;
+    transform: scale(0.9); /* Ajuste para pantallas pequeñas */
+}
+
+.scaffold-base { position: absolute; bottom: 0; width: 100%; height: 6px; background: var(--azul-texto); border-radius: 3px; }
+.scaffold-pole { position: absolute; bottom: 0; left: 20px; width: 6px; height: 100%; background: var(--azul-texto); }
+.scaffold-bar { position: absolute; top: 0; left: 20px; width: 100px; height: 6px; background: var(--azul-texto); }
+.scaffold-rope { position: absolute; top: 0; right: 30px; width: 3px; height: 30px; background: #5577aa; }
+
+.body-part { 
+    position: absolute; 
+    background: var(--azul-primario); 
+    display: none; 
+    box-shadow: 0 0 10px rgba(0,68,204,0.4); 
+}
+
+.head { width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--azul-primario); background: none; right: 14px; top: 30px; }
+.torso { width: 6px; height: 60px; right: 28px; top: 68px; }
+.arm-l { width: 35px; height: 6px; right: 34px; top: 80px; transform: rotate(30deg); border-radius: 3px; }
+.arm-r { width: 35px; height: 6px; right: -5px; top: 80px; transform: rotate(-30deg); border-radius: 3px; }
+.leg-l { width: 35px; height: 6px; right: 34px; top: 140px; transform: rotate(45deg); border-radius: 3px; }
+.leg-r { width: 35px; height: 6px; right: -5px; top: 140px; transform: rotate(-45deg); border-radius: 3px; }
+
+/* Palabra y Teclado */
+.word-display { 
+    font-size: clamp(1.5rem, 8vw, 2.8rem); 
+    letter-spacing: clamp(4px, 2vw, 12px); 
+    margin: 1.5rem 0; 
+    color: var(--azul-texto); 
+    font-weight: 700;
+    word-break: break-all;
+}
+
+.hint { 
+    background: var(--azul-suave); 
+    padding: 12px; 
+    border-radius: 12px; 
+    color: var(--azul-primario); 
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.keyboard { 
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 6px; 
+    justify-content: center;
+}
+
+.key { 
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--azul-suave); 
+    border-radius: 8px; 
+    cursor: pointer; 
+    background: white; 
+    color: var(--azul-primario); 
+    font-weight: bold; 
+    font-size: 0.9rem;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.key:hover:not(:disabled) { 
+    background: var(--azul-brillante); 
+    color: white; 
+    border-color: var(--azul-brillante); 
+}
+
+.key:disabled { 
+    opacity: 0.3; 
+    cursor: not-allowed; 
+}
+
+#status-msg {
+    margin-top: 20px;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+.main-btn { 
+    background: var(--azul-primario); 
+    color: white; 
+    border: none; 
+    padding: 18px; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    width: 100%; 
+    font-size: 1.1rem;
+    transition: 0.3s; 
+    box-shadow: 0 8px 20px rgba(0,68,204,0.2);
+}
+
+.main-btn:hover { 
+    background: var(--azul-brillante); 
+    transform: translateY(-3px); 
+}
+
+.back-btn { 
+    background: var(--azul-suave); 
+    color: var(--azul-primario); 
+    border: none; 
+    padding: 10px 15px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   UTILIDADES Y RESPONSIVE
+   ========================================= */
+.hidden { 
+    display: none !important; 
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem 1rem;
+        margin-top: 120px;
+    }
+    
+    .game-hud {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hud-item {
+        width: 45%;
+    }
+
+    .back-btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 600px) {
+    .drawing {
+        transform: scale(1);
+    }
+    
+    .keyboard {
+        grid-template-columns: repeat(9, 1fr); /* Distribución tipo PC */
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

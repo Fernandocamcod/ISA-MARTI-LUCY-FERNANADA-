@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHANAYM | Academia de Sabiduría</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="overlay">
+        <div class="card">
+            <h1 class="logo">MAHA<span>NAYM</span></h1>
+            <p class="tagline">Educación que trasciende</p>
+            <div class="form-group">
+                <input type="text" id="user-name" placeholder="Escribe tu nombre">
+                <input type="number" id="user-age" placeholder="Ingresa tu edad">
+            </div>
+            <button class="main-btn" onclick="registerUser()">INGRESAR</button>
+        </div>
+    </div>
+
+    <div id="menu-screen" class="overlay hidden">
+        <div class="card wide">
+            <h2>Bienvenido a <span class="blue-text">MAHANAYM</span>, <span id="display-name" class="highlight"></span></h2>
+            <p>Selecciona la materia que deseas dominar hoy:</p>
+            <div class="subject-grid">
+                <button onclick="startSubject('lengua')">📚 LENGUA</button>
+                <button onclick="startSubject('matematica')">📐 MATEMÁTICA</button>
+                <button onclick="startSubject('valores')">💎 VALORES</button>
+                <button onclick="startSubject('sociales')">🌍 SOCIALES</button>
+                <button onclick="startSubject('naturales')">🌿 NATURALES</button>
+                <button onclick="startSubject('ingles')">🇬INGLÉS</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <header class="game-hud">
+            <div class="hud-item">MATERIA: <span id="current-subject" class="highlight"></span></div>
+            <div class="hud-item">PUNTOS: <span id="score" class="highlight">0</span></div>
+            <button class="back-btn" onclick="goToMenu()">CAMBIAR MATERIA</button>
+        </header>
+
+        <div class="container">
+            <div class="hangman-area">
+                <div class="drawing">
+                    <div class="scaffold-base"></div>
+                    <div class="scaffold-pole"></div>
+                    <div class="scaffold-bar"></div>
+                    <div class="scaffold-rope"></div>
+                    <div id="p1" class="body-part head"></div>
+                    <div id="p2" class="body-part torso"></div>
+                    <div id="p3" class="body-part arm-l"></div>
+                    <div id="p4" class="body-part arm-r"></div>
+                    <div id="p5" class="body-part leg-l"></div>
+                    <div id="p6" class="body-part leg-r"></div>
+                </div>
+            </div>
+
+            <div class="word-display" id="word-display"></div>
+            <p class="hint">PISTA: <span id="hint-text"></span></p>
+            
+            <div id="keyboard" class="keyboard"></div>
+            <div id="status-msg"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
